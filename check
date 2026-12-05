@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Run the offline tests and the sample commands. Writes no file (python3 -B), needs no network.
+set -euo pipefail
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest -q tests.test_closure tests.test_inputs tests.test_samples
+
+expect() {
+  local want="$1"
+  shift
+  local got=0
+  python3 -B -m finding_closure_check "$@" > /dev/null 2>&1 || got=$?
+  if [ "$got" != "$want" ]; then
+    echo "check: FAIL: exit $got, expected $want: $*" >&2
+    exit 1
+  fi
+}
+
+S=samples
+expect 0 "$S/before.sarif" "$S/after-clean.sarif"
+expect 1 "$S/before.sarif" "$S/after-file-excluded.sarif"
+expect 1 "$S/before.sarif" "$S/after-rule-disabled.sarif"
+expect 1 "$S/before.sarif" "$S/after-failed-run.sarif"
+expect 1 "$S/before.sarif" "$S/after-suppressed.sarif"
+expect 1 --coverage "$S/diff-view-coverage.json" "$S/before.sarif" "$S/after-clean.sarif"
+expect 1 "$S/before.sarif" "$S/after-raw.sarif"
+expect 1 --strict-source-witness "$S/before.sarif" "$S/after-clean.sarif"
+expect 0 --strict-source-witness --witness "$S/witness.json" "$S/before.sarif" "$S/after-clean.sarif"
+expect 2
+echo "check: OK"
