@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "runs": {
+    "demo-lint": {
+      "view": "diff"
+    }
+  }
+}
