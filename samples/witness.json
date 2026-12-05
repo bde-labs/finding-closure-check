@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "witnesses": [
+    {
+      "tool": "demo-lint",
+      "ruleId": "R1",
+      "artifact": "src/app.py",
+      "line": 12,
+      "revision": "rev-2",
+      "fixed": true
+    },
+    {
+      "tool": "demo-lint",
+      "ruleId": "R2",
+      "artifact": "src/db.py",
+      "line": 40,
+      "revision": "rev-2",
+      "fixed": true
+    },
+    {
+      "tool": "demo-lint",
+      "ruleId": "R1",
+      "artifact": "src/util.py",
+      "line": 7,
+      "revision": "rev-2",
+      "fixed": true
+    }
+  ]
+}
