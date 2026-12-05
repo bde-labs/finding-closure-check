@@ -1,0 +1,51 @@
+{
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "demo-lint",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "R1",
+              "name": "no-eval"
+            },
+            {
+              "id": "R2",
+              "name": "sql-concat"
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": false
+        }
+      ],
+      "artifacts": [
+        {
+          "location": {
+            "uri": "src/app.py"
+          }
+        },
+        {
+          "location": {
+            "uri": "src/db.py"
+          }
+        },
+        {
+          "location": {
+            "uri": "src/legacy.py"
+          }
+        },
+        {
+          "location": {
+            "uri": "src/util.py"
+          }
+        }
+      ],
+      "results": []
+    }
+  ]
+}
